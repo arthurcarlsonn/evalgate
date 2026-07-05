@@ -1,0 +1,13 @@
+# Demo: a "prompt change" that breaks the refund policy answer.
+defaults:
+  provider: mock
+  model: mock-model
+
+cases:
+  - id: regressed-refund-reply
+    prompt: Support reply about the refund policy (regressed wording).
+    assert:
+      - type: contains
+        value: "30 days"
+      - type: not_contains
+        value: lifetime guarantee
