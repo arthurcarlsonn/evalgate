@@ -4,6 +4,10 @@ Unit tests exist for code; prompts get vibes. **evalgate** runs YAML-defined eva
 
 [GitHub Marketplace badge — pending listing]
 
+![evalgate failing a PR after a prompt regression](docs/failing-gate.png)
+
+*Real PR ([#1](https://github.com/arthurcarlsonn/evalgate/pull/1)): a prompt change invents a "lifetime guarantee" and drops the 30-day window — evalgate posts the report and fails the merge.*
+
 ## 60-second quickstart
 
 **1.** Copy the workflow:
