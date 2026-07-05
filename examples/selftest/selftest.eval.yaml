@@ -1,0 +1,31 @@
+# Offline suite used by the selftest workflow: mock provider, no keys needed.
+defaults:
+  provider: mock
+  model: mock-model
+  temperature: 0
+  max_tokens: 256
+
+cases:
+  - id: selftest-refund
+    prompt: |
+      Support reply about the {{brand}} refund policy.
+    vars:
+      brand: GlowLab
+    assert:
+      - type: contains
+        value: "30 days"
+      - type: icontains
+        value: glowlab
+      - type: max_chars
+        value: 900
+      - type: llm_judge
+        rubric: Reply is polite and mentions the refund window.
+
+  - id: selftest-json
+    prompt: Extract the product as JSON.
+    assert:
+      - type: json_valid
+      - type: json_schema
+        schema_file: ../evals/schemas/product.schema.json
+      - type: regex
+        value: "Serum"

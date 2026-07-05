@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["name", "price", "availability"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "price": { "type": "number", "exclusiveMinimum": 0 },
+    "availability": { "enum": ["in_stock", "out_of_stock"] }
+  },
+  "additionalProperties": false
+}

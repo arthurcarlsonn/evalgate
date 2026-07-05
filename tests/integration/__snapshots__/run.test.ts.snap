@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`full dry-run over examples/ > passes every case with the mock provider and snapshots the report 1`] = `
+"## evalgate: 2/2 passed (100%)
+
+| Case | Provider/Model | Result | Failed assertion |
+|------|----------------|--------|------------------|
+| refund-policy-tone | mock/claude-haiku-4-5 | PASS |  |
+| product-extraction-json | mock/claude-haiku-4-5 | PASS |  |
+
+Gate: min_pass_rate 100 -> PASSED"
+`;

@@ -1,0 +1,7 @@
+```json
+{
+  "name": "GlowLab Vitamin C Serum",
+  "price": 42,
+  "availability": "in_stock"
+}
+```
