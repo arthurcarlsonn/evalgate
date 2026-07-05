@@ -4,7 +4,7 @@ Assumptions made while building, per the operating rules.
 
 ## Naming
 
-- **npm package is `eval-gate`** — `evalgate` was already taken on npm (v3.2.0 by another author). The GitHub repo, Action reference (`arthurcarlsonn/evalgate@v1`), and bin name (`evalgate`) keep the original name; only the npm install name differs. `npx eval-gate run` works because npx resolves the package's single bin regardless of its name.
+- **npm package is `@arthurcarlson/evalgate`** — `evalgate` was taken on npm (v3.2.0 by another author) and `eval-gate` was rejected by npm's typosquat guard ("name too similar"), so the spec's third fallback applies. The GitHub repo, Action reference (`arthurcarlsonn/evalgate@v1`), and bin name (`evalgate`) keep the original name. `npx @arthurcarlson/evalgate run` resolves the bin.
 
 ## Spec interpretation
 

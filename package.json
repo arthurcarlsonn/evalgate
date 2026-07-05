@@ -1,5 +1,5 @@
 {
-  "name": "eval-gate",
+  "name": "@arthurcarlson/evalgate",
   "version": "1.0.0",
   "description": "LLM prompt eval gate for CI: run YAML-defined eval cases against your prompts on every PR, post a pass/fail report, and fail the build when outputs regress.",
   "type": "module",

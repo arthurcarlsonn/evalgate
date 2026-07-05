@@ -60,13 +60,13 @@ cases:
 ## Try it locally, free
 
 ```bash
-npx eval-gate run --dry-run --config "evals/**/*.eval.yaml"
+npx @arthurcarlson/evalgate run --dry-run --config "evals/**/*.eval.yaml"
 ```
 
 `--dry-run` uses the mock provider: zero API calls, zero cost. Canned outputs are read from `mocks/<case-id>.txt` next to your eval file, so you can develop assertions offline. The `examples/` folder in this repo runs green out of the box:
 
 ```bash
-npx eval-gate run --dry-run --config "examples/evals/*.eval.yaml"
+npx @arthurcarlson/evalgate run --dry-run --config "examples/evals/*.eval.yaml"
 ```
 
 ## Config reference
