@@ -1,0 +1,24 @@
+name: Selftest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  evalgate-selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run evalgate on itself (mock provider, no keys)
+        uses: ./
+        with:
+          config: examples/selftest/**/*.eval.yaml
+          min_pass_rate: 100
+          comment: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

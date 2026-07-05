@@ -1,0 +1,39 @@
+name: evalgate
+description: >-
+  Run YAML-defined LLM prompt evals on every pull request, post a pass/fail
+  report as a sticky PR comment, and fail the build when outputs regress.
+author: Arthur Carlson
+branding:
+  icon: check-circle
+  color: purple
+
+inputs:
+  config:
+    description: Glob for eval files
+    default: "evals/**/*.eval.yaml"
+  min_pass_rate:
+    description: Fail the run when the pass rate (percent) is below this
+    default: "100"
+  comment:
+    description: Post/update a sticky PR comment with the report
+    default: "true"
+  max_cases:
+    description: Hard cap on cases per run (cost guard)
+    default: "50"
+  fail_on_missing_key:
+    description: Fail immediately when a needed provider key is missing
+    default: "true"
+
+outputs:
+  pass_rate:
+    description: Pass rate in percent
+  passed:
+    description: Number of passing cases
+  failed:
+    description: Number of failing cases
+  total:
+    description: Total cases run
+
+runs:
+  using: node20
+  main: dist/index.js
