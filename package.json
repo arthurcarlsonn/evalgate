@@ -1,0 +1,56 @@
+{
+  "name": "eval-gate",
+  "version": "1.0.0",
+  "description": "LLM prompt eval gate for CI: run YAML-defined eval cases against your prompts on every PR, post a pass/fail report, and fail the build when outputs regress.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "evalgate": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "action.yml"
+  ],
+  "scripts": {
+    "build": "npm run build:cli && npm run build:action",
+    "build:cli": "tsup",
+    "build:action": "ncc build src/action.ts -o dist --no-cache --no-source-map-register",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "evals",
+    "llm",
+    "prompt testing",
+    "ci",
+    "github action",
+    "anthropic",
+    "openai",
+    "prompt engineering",
+    "regression testing"
+  ],
+  "author": "Arthur Carlson (https://linkedin.com/in/arthurcarlsonn)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arthurcarlsonn/evalgate.git"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.0",
+    "ajv": "^8.17.1",
+    "fast-glob": "^3.3.2",
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vercel/ncc": "^0.38.3",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
